@@ -1,0 +1,8 @@
+# Personal Security App — Cursor rules (quality bar)
+
+- **TypeScript:** Strict mode on. No `any` unless justified and commented. Use shared types from `src/shared/types.ts`; no duplicate or conflicting type definitions. Prefer `unknown` and type guards for IPC payloads and external data.
+- **Main process:** No long blocking work on the main thread. Handle and log errors from `child_process` and platform calls; no unhandled rejections. IPC handlers validate inputs where practical and return consistent shapes. Platform-specific code lives under `src/main/*/darwin.ts`, `linux.ts`, `win32.ts` with a single API surface.
+- **Renderer:** No security/OS logic in renderer; use IPC for all such features. No `any` in props or event handlers.
+- **Tests:** Mock IPC, `child_process`, and network in tests. No reliance on real VPN/Wi‑Fi or external services unless documented. Prefer describe-scenario naming and shared setup (helpers/fixtures). See TEST_REPORT.md for recommended test layout.
+- **Security:** No secrets or API keys in source; use env or config. Do not log or store user data (e.g. breach-check email) beyond what’s documented. Sanitize or validate user input used in shell commands or URLs.
+- **Contracts:** Do not change IPC channel names, shared type names, or exported function signatures without documenting the change and any migration for other agents or the UI.

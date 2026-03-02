@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist-main/
+dist-renderer/
+
+# Electron builder
+release/
+out/
+
+# Env and secrets
+.env
+.env.local
+.env.*.local
+*.pem
+
+# IDE and OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs and debug
+*.log
+npm-debug.log*
+.npm
+
+# Optional
+*.tsbuildinfo
